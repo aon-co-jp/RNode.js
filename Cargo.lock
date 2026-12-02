@@ -957,13 +957,13 @@ name = "rnodejs"
 version = "0.1.0"
 dependencies = [
  "boa_engine",
- "rs-typescript",
+ "rtypescript",
 ]
 
 [[package]]
-name = "rs-typescript"
+name = "rtypescript"
 version = "0.1.0"
-source = "git+https://github.com/aon-co-jp/RS-TypeScript#81ebd94ce0ab1b112c80fc181e43a39e469986c4"
+source = "git+https://github.com/aon-co-jp/RTypeScript#56d55169c394ec48f9c397fbd607e27ab5d3be87"
 
 [[package]]
 name = "rustc-hash"
