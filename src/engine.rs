@@ -1,12 +1,12 @@
 //! JavaScript エンジンとの接続(2026-11-20 追加)。
 //!
 //! - [`JsEngine`]: エンジンの抽象。いまは feature `boa`(Rust 製の JS エンジン Boa)の [`BoaEngine`] を実装。
-//!   将来、`RS-JavaScript`(一から作る Rust 製 JS エンジン)が同じトレイトを実装すれば、差し替えられる。
+//!   将来、`RJavaScript`(一から作る Rust 製 JS エンジン)が同じトレイトを実装すれば、差し替えられる。
 //! - Node.js 風の土台: `console` / `process`(argv・env・cwd・exit は未対応)/ `require`('path' と 'fs' の同期版、相対パスの `.js`/`.json`)。
 //!   ネイティブ側(Rust)の関数は `__print` `__readFile` `__writeFile` `__exists` `__cwd` `__env` の 6 つだけで、残りは JS の前置き(PRELUDE)。
-//! - TypeScript: feature `ts` で `RS-TypeScript`(型注釈を取り除く Rust 製トランスパイラ)を通してから実行([`run_source`] の `is_ts`)。
+//! - TypeScript: feature `ts` で `RTypeScript`(型注釈を取り除く Rust 製トランスパイラ)を通してから実行([`run_source`] の `is_ts`)。
 
-/// エンジンの抽象(Boa でも、将来の RS-JavaScript でも差し替えられる)
+/// エンジンの抽象(Boa でも、将来の RJavaScript でも差し替えられる)
 pub trait JsEngine {
     /// ソースを評価し、最後の式の値を文字列で返す
     fn eval(&mut self, source: &str) -> Result<String, String>;
@@ -262,11 +262,11 @@ pub fn to_js(source: &str, is_ts: bool) -> Result<String, String> {
     }
     #[cfg(feature = "ts")]
     {
-        Ok(rs_typescript::transpile(source))
+        Ok(rtypescript::transpile(source))
     }
     #[cfg(not(feature = "ts"))]
     {
-        Err("TypeScript を実行するには feature `ts` が必要です(RS-TypeScript で型注釈を取り除きます)".into())
+        Err("TypeScript を実行するには feature `ts` が必要です(RTypeScript で型注釈を取り除きます)".into())
     }
 }
 

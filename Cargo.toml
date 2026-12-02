@@ -23,8 +23,8 @@ rpoem-adapter = []
 tokio-driver = []
 # JavaScript 実行(Rust 製エンジン Boa)。`rnodejs` コマンドに必要。
 boa = ["dep:boa_engine"]
-# TypeScript 実行(RS-TypeScript で型注釈を取り除く)
-ts = ["dep:rs-typescript"]
+# TypeScript 実行(RTypeScript で型注釈を取り除く)
+ts = ["dep:rtypescript"]
 
 [[bin]]
 name = "rnodejs"
@@ -33,6 +33,6 @@ required-features = ["boa"]
 
 [dependencies]
 boa_engine = { version = "0.22", optional = true }
-rs-typescript = { git = "https://github.com/aon-co-jp/RS-TypeScript", optional = true }
+rtypescript = { git = "https://github.com/aon-co-jp/RTypeScript", optional = true }
 
 [dev-dependencies]
